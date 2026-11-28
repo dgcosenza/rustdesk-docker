@@ -1,0 +1,26 @@
+services:
+  rustdesk:
+    image: dgcosenza/rustdesk:latest
+    container_name: rustdesk
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=1000,gid=1000
+    environment:
+      TZ: "Etc/UTC"
+      MODE: "both"
+      RELAY: "rustdesk.example.test:21117"
+      ENCRYPTED_ONLY: "1"
+    ports:
+      - "21115:21115/tcp"
+      - "21116:21116/tcp"
+      - "21116:21116/udp"
+      - "21117:21117/tcp"
+      - "21118:21118/tcp"
+      - "21119:21119/tcp"
+    volumes:
+      - ./data:/data
