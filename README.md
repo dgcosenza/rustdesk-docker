@@ -50,8 +50,8 @@ A hardened, rootless, read-only-rootfs-compatible **RustDesk Server** (`hbbs`, `
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 38.4 MB, arm64: 119.7 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/rustdesk@sha256:94c1ce7df78d82566de3cc51458a4f40155207a5178d0cdfce7e460513ad5fac` |
-| GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:94c1ce7df78d82566de3cc51458a4f40155207a5178d0cdfce7e460513ad5fac` |
+| Published multi-arch digest | `dgcosenza/rustdesk@sha256:563deb08ff6665b749b1936ab9619034512be47ea5312ffbd01c3adb9ab115df` |
+| GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:563deb08ff6665b749b1936ab9619034512be47ea5312ffbd01c3adb9ab115df` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->
