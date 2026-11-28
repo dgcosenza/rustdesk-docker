@@ -47,8 +47,12 @@ A hardened, rootless, read-only-rootfs-compatible **RustDesk Server** (`hbbs`, `
 | Rust toolchain | `1.100.0` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 38.4 MB, arm64: 119.7 MB` |
+| Last verified build (UTC) | `2026-11-28` |
+| Published multi-arch digest | `dgcosenza/rustdesk@sha256:bd66beaeeaa6c309cfd4dd3c4793b3d673bf783fadf44c218ccf8994d87bf195` |
+| GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:bd66beaeeaa6c309cfd4dd3c4793b3d673bf783fadf44c218ccf8994d87bf195` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
