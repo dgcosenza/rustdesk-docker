@@ -1,37 +1,46 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /data
+DATA_DIR="/data"
+if [ ! -w "${DATA_DIR}" ]; then
+  echo "WARN: ${DATA_DIR} is not writable by uid $(id -u):$(id -g) (host bind-mount likely owned by root; run 'chown -R 1000:1000 ./data' on host for persistent keys and SQLite DB). Falling back to /tmp/rustdesk-data." >&2
+  DATA_DIR="/tmp/rustdesk-data"
+  mkdir -p "${DATA_DIR}"
+fi
+mkdir -p "${DATA_DIR}/.config/rustdesk"
+export HOME="${DATA_DIR}"
+export XDG_CONFIG_HOME="${DATA_DIR}/.config"
+cd "${DATA_DIR}"
 
 # Optional Docker secrets or env-injected Ed25519 keypair (compatible with rustdesk-server-s6)
-if [ ! -f /data/id_ed25519.pub ] && [ -r /run/secrets/key_pub ]; then
-  cp /run/secrets/key_pub /data/id_ed25519.pub
+if [ ! -f "${DATA_DIR}/id_ed25519.pub" ] && [ -r /run/secrets/key_pub ]; then
+  cp /run/secrets/key_pub "${DATA_DIR}/id_ed25519.pub"
   echo "Public key provisioned from /run/secrets/key_pub."
 fi
-if [ ! -f /data/id_ed25519 ] && [ -r /run/secrets/key_priv ]; then
-  cp /run/secrets/key_priv /data/id_ed25519
+if [ ! -f "${DATA_DIR}/id_ed25519" ] && [ -r /run/secrets/key_priv ]; then
+  cp /run/secrets/key_priv "${DATA_DIR}/id_ed25519"
   echo "Private key provisioned from /run/secrets/key_priv."
 fi
-if [ ! -f /data/id_ed25519.pub ] && [ -n "${KEY_PUB:-}" ]; then
-  printf '%s' "${KEY_PUB}" > /data/id_ed25519.pub
+if [ ! -f "${DATA_DIR}/id_ed25519.pub" ] && [ -n "${KEY_PUB:-}" ]; then
+  printf '%s' "${KEY_PUB}" > "${DATA_DIR}/id_ed25519.pub"
   echo "Public key provisioned from KEY_PUB."
 fi
-if [ ! -f /data/id_ed25519 ] && [ -n "${KEY_PRIV:-}" ]; then
-  printf '%s' "${KEY_PRIV}" > /data/id_ed25519
+if [ ! -f "${DATA_DIR}/id_ed25519" ] && [ -n "${KEY_PRIV:-}" ]; then
+  printf '%s' "${KEY_PRIV}" > "${DATA_DIR}/id_ed25519"
   echo "Private key provisioned from KEY_PRIV."
 fi
 
-if [ -f /data/id_ed25519.pub ] && [ ! -f /data/id_ed25519 ]; then
-  echo "ERROR: /data/id_ed25519.pub exists without /data/id_ed25519." >&2
+if [ -f "${DATA_DIR}/id_ed25519.pub" ] && [ ! -f "${DATA_DIR}/id_ed25519" ]; then
+  echo "ERROR: ${DATA_DIR}/id_ed25519.pub exists without ${DATA_DIR}/id_ed25519." >&2
   exit 1
 fi
-if [ ! -f /data/id_ed25519.pub ] && [ -f /data/id_ed25519 ]; then
-  echo "ERROR: /data/id_ed25519 exists without /data/id_ed25519.pub." >&2
+if [ ! -f "${DATA_DIR}/id_ed25519.pub" ] && [ -f "${DATA_DIR}/id_ed25519" ]; then
+  echo "ERROR: ${DATA_DIR}/id_ed25519 exists without ${DATA_DIR}/id_ed25519.pub." >&2
   exit 1
 fi
-if [ -f /data/id_ed25519.pub ] && [ -f /data/id_ed25519 ]; then
-  chmod 0600 /data/id_ed25519.pub /data/id_ed25519
-  /usr/bin/rustdesk-utils validatekeypair "$(cat /data/id_ed25519.pub)" "$(cat /data/id_ed25519)"
+if [ -f "${DATA_DIR}/id_ed25519.pub" ] && [ -f "${DATA_DIR}/id_ed25519" ]; then
+  chmod 0600 "${DATA_DIR}/id_ed25519.pub" "${DATA_DIR}/id_ed25519"
+  /usr/bin/rustdesk-utils validatekeypair "$(cat "${DATA_DIR}/id_ed25519.pub")" "$(cat "${DATA_DIR}/id_ed25519")"
 fi
 
 # Direct binary invocation drop-in (e.g. command: ["hbbs", "-r", "..."] or ["hbbr"])
