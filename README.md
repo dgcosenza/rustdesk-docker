@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/rustdesk-docker?logo=github)](https://github.com/dgcosenza/rustdesk-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/rustdesk?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/rustdesk)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/rustdesk/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/rustdesk)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/rustdesk-docker/pkgs/container/rustdesk)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/rustdesk-docker/pkgs/container/rustdesk)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/rustdesk-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-AGPL--3.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/rustdesk/rustdesk-server/blob/master/LICENCE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/rustdesk-docker?logo=github)](https://github.com/dgcosenza/rustdesk-docker/issues)
@@ -33,6 +33,7 @@ A hardened, rootless, read-only-rootfs-compatible **RustDesk Server** (`hbbs`, `
 
 - **Docker Hub:** [`dgcosenza/rustdesk`](https://hub.docker.com/r/dgcosenza/rustdesk)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/rustdesk`](https://github.com/dgcosenza/rustdesk-docker/pkgs/container/rustdesk) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/rustdesk`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/rustdesk-docker`](https://github.com/dgcosenza/rustdesk-docker)
 
 ## Overview
@@ -52,6 +53,7 @@ A hardened, rootless, read-only-rootfs-compatible **RustDesk Server** (`hbbs`, `
 | Last verified build (UTC) | `2026-11-29` |
 | Published multi-arch digest | `dgcosenza/rustdesk@sha256:b168bbade0b1c20206f7d613a7e7d402257fc3becb56060bce1ae9306c0ead02` |
 | GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:b168bbade0b1c20206f7d613a7e7d402257fc3becb56060bce1ae9306c0ead02` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/rustdesk@sha256:b168bbade0b1c20206f7d613a7e7d402257fc3becb56060bce1ae9306c0ead02` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->
