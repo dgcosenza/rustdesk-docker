@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1.7
 
-ARG RUST_BASE=rust:1.100.0-slim-trixie@sha256:3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2
+ARG RUST_BASE=rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578
 ARG DEBIAN_BASE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 ARG RUSTDESK_VERSION=1.1.16
-ARG RUST_VERSION=1.100.0
+ARG RUST_VERSION=1.100.1
 
 # ---- Stage 1: compile official rustdesk/rustdesk-server (hbbs, hbbr, rustdesk-utils) from source ----
 FROM ${RUST_BASE} AS builder
