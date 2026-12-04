@@ -29,7 +29,7 @@ RUN apt-get update \
     && strip /out/hbbs /out/hbbr /out/rustdesk-utils
 
 # ---- Stage 2: hardened, non-root Debian 13 runtime ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG RUSTDESK_VERSION
 ARG RUST_VERSION
@@ -37,20 +37,6 @@ ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/rustdesk-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="RustDesk Server (Debian 13)" \
-      org.opencontainers.image.description="Hardened, rootless source-built multi-arch RustDesk Server (hbbs + hbbr) on Debian 13 (trixie-slim), maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/rustdesk" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${RUSTDESK_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.rustdesk.upstream_version="${RUSTDESK_VERSION}" \
-      io.github.dgcosenza.rustdesk.rust_version="${RUST_VERSION}"
 
 RUN apt-get update \
     && apt-get -y upgrade \
@@ -71,6 +57,20 @@ COPY --from=builder /out/rustdesk-utils /usr/bin/rustdesk-utils
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/rustdesk-entrypoint
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/rustdesk-healthcheck
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG RUSTDESK_VERSION
+ARG RUST_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/rustdesk-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TZ=Etc/UTC \
     MODE=both \
     RELAY="" \
@@ -86,3 +86,17 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
     CMD ["/usr/local/bin/rustdesk-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/rustdesk-entrypoint"]
+
+LABEL org.opencontainers.image.title="RustDesk Server (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless source-built multi-arch RustDesk Server (hbbs + hbbr) on Debian 13 (trixie-slim), maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/rustdesk" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${RUSTDESK_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.rustdesk.upstream_version="${RUSTDESK_VERSION}" \
+      io.github.dgcosenza.rustdesk.rust_version="${RUST_VERSION}"
