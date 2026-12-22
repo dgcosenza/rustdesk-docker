@@ -53,11 +53,11 @@ A hardened, rootless, read-only-rootfs-compatible **RustDesk Server** (`hbbs`, `
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 37.8 MB, arm64: 114.8 MB` |
 | Last verified build (UTC) | `2026-12-22` |
-| Published multi-arch digest | `dgcosenza/rustdesk@sha256:9edee6395ed5583957f2cb31d70385551e8fc0b60bd488996974d6256ac8a78f` |
-| GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:9edee6395ed5583957f2cb31d70385551e8fc0b60bd488996974d6256ac8a78f` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/rustdesk@sha256:9edee6395ed5583957f2cb31d70385551e8fc0b60bd488996974d6256ac8a78f` |
+| Published multi-arch digest | `dgcosenza/rustdesk@sha256:6c309a3f8f9162b1e4162b976036504a91eec52d6da9aacce6b2b374f64d1a8f` |
+| GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:6c309a3f8f9162b1e4162b976036504a91eec52d6da9aacce6b2b374f64d1a8f` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/rustdesk@sha256:6c309a3f8f9162b1e4162b976036504a91eec52d6da9aacce6b2b374f64d1a8f` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
