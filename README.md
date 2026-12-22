@@ -52,10 +52,10 @@ A hardened, rootless, read-only-rootfs-compatible **RustDesk Server** (`hbbs`, `
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 37.8 MB, arm64: 114.8 MB` |
-| Last verified build (UTC) | `2026-12-21` |
-| Published multi-arch digest | `dgcosenza/rustdesk@sha256:856fe37a979743e6301d048ca688b0c07f41b163178c1a6d51c45e72d1100c43` |
-| GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:856fe37a979743e6301d048ca688b0c07f41b163178c1a6d51c45e72d1100c43` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/rustdesk@sha256:856fe37a979743e6301d048ca688b0c07f41b163178c1a6d51c45e72d1100c43` |
+| Last verified build (UTC) | `2026-12-22` |
+| Published multi-arch digest | `dgcosenza/rustdesk@sha256:9edee6395ed5583957f2cb31d70385551e8fc0b60bd488996974d6256ac8a78f` |
+| GHCR mirror | `ghcr.io/dgcosenza/rustdesk@sha256:9edee6395ed5583957f2cb31d70385551e8fc0b60bd488996974d6256ac8a78f` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/rustdesk@sha256:9edee6395ed5583957f2cb31d70385551e8fc0b60bd488996974d6256ac8a78f` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
