@@ -18,16 +18,16 @@
   "slsa_provenance": true,
   "components": {
     "RustDesk Server": "1.1.16",
-    "Rust toolchain": "1.100.1",
+    "Rust toolchain": "1.100.0",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
   "build_date": "2026-12-24",
-  "built_at_utc": "2026-12-24T05:11:17Z",
-  "image_digest": "dgcosenza/rustdesk@sha256:1800bd4e08fced533a41e7e9ee5f5af71e40477c15f12610eaabe666ae1d569b",
-  "ghcr_digest": "ghcr.io/dgcosenza/rustdesk@sha256:1800bd4e08fced533a41e7e9ee5f5af71e40477c15f12610eaabe666ae1d569b",
+  "built_at_utc": "2026-12-24T19:28:30Z",
+  "image_digest": "dgcosenza/rustdesk@sha256:c2bdf7f1c367234043fe6e89c3403e0bcf0baf55128dfae9bff08243c7c20af9",
+  "ghcr_digest": "ghcr.io/dgcosenza/rustdesk@sha256:c2bdf7f1c367234043fe6e89c3403e0bcf0baf55128dfae9bff08243c7c20af9",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
