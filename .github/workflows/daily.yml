@@ -651,12 +651,14 @@ jobs:
           }
           cosign_retry() {
             local _a _delay
-            for _a in 1 2 3 4; do
+            for _a in 1 2 3 4 5 6; do
               "$@" && return 0
               case "$_a" in
                 1) _delay=15 ;;
-                2) _delay=45 ;;
-                3) _delay=90 ;;
+                2) _delay=30 ;;
+                3) _delay=60 ;;
+                4) _delay=90 ;;
+                5) _delay=120 ;;
                 *) return 1 ;;
               esac
               echo "cosign attempt ${_a} failed; retrying in ${_delay}s..." >&2
