@@ -94,13 +94,11 @@ case "${MODE}" in
     cleanup() {
       kill -TERM "${HBBS_PID}" "${HBBR_PID}" 2>/dev/null || true
       wait "${HBBS_PID}" "${HBBR_PID}" 2>/dev/null || true
-      exit 0
     }
-    trap cleanup TERM INT
-    wait -n "${HBBS_PID}" "${HBBR_PID}"
-    rc=$?
-    kill -TERM "${HBBS_PID}" "${HBBR_PID}" 2>/dev/null || true
-    wait "${HBBS_PID}" "${HBBR_PID}" 2>/dev/null || true
+    trap 'cleanup; exit 0' TERM INT
+    rc=0
+    wait -n "${HBBS_PID}" "${HBBR_PID}" || rc=$?
+    cleanup
     exit "${rc}"
     ;;
   *)
