@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [1.1.16] — 2026-12-27
+
+### Automated Daily Build
+- Verified components: RustDesk Server `1.1.16`, Rust toolchain `1.100.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/rustdesk@sha256:a01cb367f8aca4fa97b2cbb04d9818aaa922f7309fd28a2b1bb26ee00e0ded17` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [1.1.16] — 2026-12-26
 
 ### Automated Daily Build
