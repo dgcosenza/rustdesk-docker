@@ -12,22 +12,22 @@
   ],
   "sizes_mb": {
     "amd64": "37.8",
-    "arm64": "114.8"
+    "arm64": "114.7"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
     "RustDesk Server": "1.1.16",
-    "Rust toolchain": "1.100.1",
+    "Rust toolchain": "1.101.0",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
   "build_date": "2026-12-29",
-  "built_at_utc": "2026-12-29T00:14:21Z",
-  "image_digest": "dgcosenza/rustdesk@sha256:6607560ce2525840db86c8654e374bb033e063a9c805bbd2b6041a8683673998",
-  "ghcr_digest": "ghcr.io/dgcosenza/rustdesk@sha256:6607560ce2525840db86c8654e374bb033e063a9c805bbd2b6041a8683673998",
+  "built_at_utc": "2026-12-29T20:41:56Z",
+  "image_digest": "dgcosenza/rustdesk@sha256:52747e243c4da4942f48d15372e39c90471c2c43ea61b02abc522d29cdad6f6b",
+  "ghcr_digest": "ghcr.io/dgcosenza/rustdesk@sha256:52747e243c4da4942f48d15372e39c90471c2c43ea61b02abc522d29cdad6f6b",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
