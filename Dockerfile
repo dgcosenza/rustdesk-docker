@@ -8,11 +8,22 @@ ARG RUST_VERSION=1.100.1
 # ---- Stage 1: compile official rustdesk/rustdesk-server (hbbs, hbbr, rustdesk-utils) from source ----
 FROM ${RUST_BASE} AS builder
 
+ARG TARGETARCH
 ARG RUSTDESK_VERSION
 ARG DEBIAN_FRONTEND=noninteractive
 WORKDIR /src
 
-RUN apt-get update \
+RUN expected_arch="${TARGETARCH}"; \
+    case "${TARGETARCH}" in \
+        386) expected_arch="i386" ;; \
+        arm) expected_arch="armhf" ;; \
+    esac; \
+    actual_arch="$(dpkg --print-architecture)"; \
+    if [ -n "${expected_arch}" ] && [ "${actual_arch}" != "${expected_arch}" ]; then \
+        echo "ERROR: builder architecture ${actual_arch} does not match TARGETARCH=${TARGETARCH}" >&2; \
+        exit 1; \
+    fi \
+    && apt-get update \
     && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends \
         build-essential \
@@ -31,6 +42,7 @@ RUN apt-get update \
 # ---- Stage 2: hardened, non-root Debian 13 runtime ----
 FROM ${DEBIAN_BASE} AS runtime-root
 
+ARG TARGETARCH
 ARG RUSTDESK_VERSION
 ARG RUST_VERSION
 ARG BUILD_DATE=unknown
@@ -38,7 +50,17 @@ ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/rustdesk-docker"
 ARG DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update \
+RUN expected_arch="${TARGETARCH}"; \
+    case "${TARGETARCH}" in \
+        386) expected_arch="i386" ;; \
+        arm) expected_arch="armhf" ;; \
+    esac; \
+    actual_arch="$(dpkg --print-architecture)"; \
+    if [ -n "${expected_arch}" ] && [ "${actual_arch}" != "${expected_arch}" ]; then \
+        echo "ERROR: runtime architecture ${actual_arch} does not match TARGETARCH=${TARGETARCH}" >&2; \
+        exit 1; \
+    fi \
+    && apt-get update \
     && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
