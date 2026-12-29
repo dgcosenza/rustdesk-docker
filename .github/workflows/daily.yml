@@ -138,24 +138,47 @@ jobs:
           fi
           [ -n "$VER" ] || VER="${UPSTREAM_VERSION_DEFAULT}"
 
-          RUST_VERSION="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL -H 'Accept: application/vnd.github+json' -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/rust-lang/rust/releases/latest | jq -r '.tag_name // empty' | sed 's/^v//')"
-          RUST_DIGEST=""
-          if [ -n "$RUST_VERSION" ]; then
-            RUST_DIGEST="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/library/rust/tags/${RUST_VERSION}-slim-trixie" 2>/dev/null | jq -r '.digest // empty' || true)"
-          fi
-          if [ -z "$RUST_DIGEST" ]; then
-            RUST_VERSION="1.100.0"
-            RUST_DIGEST="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/library/rust/tags/1-slim-trixie" 2>/dev/null | jq -r '.digest // empty' || true)"
-            RUST_BASE="rust:1-slim-trixie"
-          else
-            RUST_BASE="rust:${RUST_VERSION}-slim-trixie"
-          fi
-          [ -n "$RUST_DIGEST" ] && RUST_BASE="${RUST_BASE}@${RUST_DIGEST}"
+          resolve_multiarch_digest() {
+            local repo="$1" tag="$2" body
+            body="$(curl --retry 4 --retry-delay 5 --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/${repo}/tags/${tag}" 2>/dev/null || true)"
+            [ -n "$body" ] || return 1
+            printf '%s' "$body" | jq -er '
+              select((.digest // "") != "")
+              | select((.images // []) | any(.os == "linux" and .architecture == "amd64" and (.status // "active") == "active" and (.digest // "") != ""))
+              | select((.images // []) | any(.os == "linux" and .architecture == "arm64" and (.status // "active") == "active" and (.digest // "") != ""))
+              | .digest
+            ' 2>/dev/null
+          }
 
-          BASE_DIGEST="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" | jq -r '.digest // empty')"
-          DEBIAN_BASE="debian:trixie-slim"
-          [ -n "$BASE_DIGEST" ] && DEBIAN_BASE="${DEBIAN_BASE}@${BASE_DIGEST}"
+          RUST_CANDIDATES="$(curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL -H 'Accept: application/vnd.github+json' -H "Authorization: Bearer $GH_TOKEN" \
+            'https://api.github.com/repos/rust-lang/rust/releases?per_page=20' \
+            | jq -r '.[] | select(.draft == false and .prerelease == false) | (.tag_name // "") | ltrimstr("v") | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' \
+            | sort -Vr)"
+          RUST_VERSION=""
+          RUST_DIGEST=""
+          RUST_BASE=""
+          while IFS= read -r candidate; do
+            [ -n "$candidate" ] || continue
+            if cand_digest="$(resolve_multiarch_digest "library/rust" "${candidate}-slim-trixie")"; then
+              RUST_VERSION="${candidate}"
+              RUST_DIGEST="${cand_digest}"
+              RUST_BASE="rust:${RUST_VERSION}-slim-trixie@${RUST_DIGEST}"
+              break
+            fi
+            echo "Skipping rust:${candidate}-slim-trixie (missing active linux/amd64 or linux/arm64 manifest)." >&2
+          done <<< "$RUST_CANDIDATES"
+          if [ -z "$RUST_BASE" ]; then
+            echo "ERROR: No recent rust:*-slim-trixie tag publishes active linux/amd64 and linux/arm64 manifests." >&2
+            exit 1
+          fi
+
+          BASE_DIGEST="$(resolve_multiarch_digest "library/debian" "trixie-slim" || true)"
+          if [ -z "$BASE_DIGEST" ]; then
+            echo "ERROR: debian:trixie-slim is missing active linux/amd64 or linux/arm64 manifests." >&2
+            exit 1
+          fi
+          DEBIAN_BASE="debian:trixie-slim@${BASE_DIGEST}"
+          echo "Resolved RustDesk=${VER}, Rust=${RUST_VERSION} (${RUST_BASE}), Base=${DEBIAN_BASE}"
 
           BUILD_DATE="$(date -u +%Y%m%d)"
           BUILD_DATE_ISO="$(date -u +%Y-%m-%d)"
