@@ -1,1 +1,1 @@
-Hardened rootless RustDesk Server (hbbs + hbbr) built from source on Debian 13, 0 fixable CVEs.
+RustDesk self-hosted remote desktop ID & relay server (hbbs+hbbr). Rootless Debian 13, 0 CVEs.
